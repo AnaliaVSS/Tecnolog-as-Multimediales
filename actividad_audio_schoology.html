@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividad: El audio como tecnología multimedial</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;background:#f2f4f7;color:#1a1a1a;min-height:100vh}
+
+  /* ── Header CREA 2 / Schoology ── */
+  .header{background:#fff;border-bottom:2px solid #1da462;padding:14px 24px;display:flex;align-items:center;gap:14px}
+  .header-icon{width:40px;height:40px;background:#1da462;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .header-icon svg{width:22px;height:22px}
+  .header-text h1{font-size:16px;font-weight:700;color:#111}
+  .header-text p{font-size:12px;color:#888;margin-top:1px}
+
+  /* ── Layout ── */
+  .page{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+
+  /* ── Info banner ── */
+  .banner{background:#fff;border-radius:12px;border:1px solid #e5e5e5;padding:18px 20px;margin-bottom:20px;display:flex;gap:14px;align-items:flex-start}
+  .banner-icon{font-size:24px;flex-shrink:0;margin-top:2px}
+  .banner h2{font-size:15px;font-weight:700;color:#111;margin-bottom:4px}
+  .banner p{font-size:13px;color:#555;line-height:1.65}
+  .banner strong{color:#1da462;font-weight:600}
+  .meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+  .meta-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#666;background:#f5f5f5;border-radius:20px;padding:4px 10px}
+
+  /* ── Sección ── */
+  .section-header{display:flex;align-items:center;gap:10px;margin:24px 0 12px}
+  .section-num{width:28px;height:28px;border-radius:50%;background:#1da462;color:white;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .section-title{font-size:13px;font-weight:700;color:#1da462;text-transform:uppercase;letter-spacing:.05em}
+
+  /* ── Pregunta ── */
+  .question{background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:18px 20px;margin-bottom:12px;transition:border-color .2s}
+  .question:focus-within{border-color:#1da462}
+  .q-badge{display:inline-block;font-size:10px;font-weight:700;color:#1da462;background:#eaf8f1;border-radius:20px;padding:3px 10px;margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase}
+  .q-text{font-size:14px;font-weight:600;color:#222;line-height:1.6;margin-bottom:12px}
+
+  /* Opciones */
+  .opt-list{display:flex;flex-direction:column;gap:7px}
+  .opt{display:flex;align-items:center;gap:11px;padding:10px 14px;border:1.5px solid #e8e8e8;border-radius:9px;cursor:pointer;font-size:13px;color:#333;background:white;transition:all .15s;user-select:none}
+  .opt:hover{border-color:#b0dfca;background:#f6fdfb}
+  .opt input{accent-color:#1da462;cursor:pointer;flex-shrink:0;width:15px;height:15px}
+  .opt.correct{border-color:#1da462;background:#eaf8f1;color:#0a5c3e;font-weight:500}
+  .opt.incorrect{border-color:#e05a30;background:#fdf0eb;color:#7a2a10}
+  .opt.missed{border-color:#1da462;background:#f4fdf8;color:#0a5c3e}
+
+  /* V/F */
+  .tf-row{display:flex;gap:10px;margin-top:4px}
+  .tf-btn{flex:1;padding:10px;border:1.5px solid #e8e8e8;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;background:white;color:#444;font-family:inherit;transition:all .15s}
+  .tf-btn:hover{border-color:#b0dfca;background:#f6fdfb}
+  .tf-btn.selected{border-color:#1da462;background:#1da462;color:white}
+  .tf-btn.correct{border-color:#1da462;background:#eaf8f1;color:#0a5c3e}
+  .tf-btn.incorrect{border-color:#e05a30;background:#fdf0eb;color:#7a2a10}
+  .tf-btn.missed{border-color:#1da462;background:#f4fdf8;color:#0a5c3e}
+
+  /* Match */
+  .match-grid{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;align-items:center;margin-top:8px}
+  .match-tag{font-size:13px;font-weight:600;color:#333;white-space:nowrap}
+  .match-sel{width:100%;padding:9px 12px;border:1.5px solid #e8e8e8;border-radius:9px;font-size:13px;background:white;color:#333;cursor:pointer;font-family:inherit;transition:all .15s}
+  .match-sel:hover{border-color:#b0dfca}
+  .match-sel.correct{border-color:#1da462;background:#eaf8f1;color:#0a5c3e}
+  .match-sel.incorrect{border-color:#e05a30;background:#fdf0eb;color:#7a2a10}
+
+  /* Explicación */
+  .exp-note{margin-top:10px;padding:10px 14px;background:#f4fdf8;border-left:3px solid #1da462;border-radius:0 8px 8px 0;font-size:12px;color:#2a6e4e;line-height:1.65;display:none}
+  .exp-note.show{display:block}
+  .exp-note strong{font-weight:600}
+
+  /* Footer de entrega */
+  .submit-card{background:#fff;border-radius:12px;border:1px solid #e5e5e5;padding:18px 20px;margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn-entregar{padding:11px 24px;border:none;border-radius:9px;background:#1da462;color:white;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s}
+  .btn-entregar:hover{background:#178a50}
+  .btn-entregar:disabled{background:#aaa;cursor:default}
+  .btn-reset{padding:11px 18px;border:1.5px solid #d0d0d0;border-radius:9px;background:white;font-size:13px;font-weight:500;color:#555;cursor:pointer;font-family:inherit;transition:all .15s}
+  .btn-reset:hover{border-color:#aaa}
+
+  /* Resultado */
+  .result-panel{flex:1;min-width:220px;background:#f5f5f5;border-radius:9px;padding:12px 16px;display:none;align-items:center;gap:12px}
+  .result-panel.show{display:flex}
+  .score-big{font-size:22px;font-weight:800;color:#111;white-space:nowrap}
+  .result-right{flex:1}
+  .prog-bar{height:6px;background:#ddd;border-radius:3px;overflow:hidden;margin-bottom:5px}
+  .prog-fill{height:100%;background:#1da462;border-radius:3px;transition:width .5s ease}
+  .result-label{font-size:12px;font-weight:600;color:#555}
+
+  /* Nota al pie */
+  .footer-note{text-align:center;font-size:11px;color:#bbb;margin-top:32px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+    </svg>
+  </div>
+  <div class="header-text">
+    <h1>El audio como tecnología multimedial y su rol en la educación</h1>
+    <p>CREA 2 · Schoology · Tecnología multimedial e informática educativa</p>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- Banner informativo -->
+  <div class="banner">
+    <div class="banner-icon">🎯</div>
+    <div>
+      <h2>Actividad 1 — Comprensión del informe</h2>
+      <p>El <strong>audio</strong> es una de las tecnologías multimediales más relevantes en la educación contemporánea. Su uso abarca podcasts educativos, audiolibros, efectos sonoros en simulaciones y retroalimentación oral. Favorece la <strong>accesibilidad</strong>, la concentración y el aprendizaje en múltiples estilos cognitivos. En entornos virtuales, reduce la brecha comunicativa entre docentes y estudiantes.</p>
+      <div class="meta-row">
+        <span class="meta-pill">📅 Cierre: 2 may 2026</span>
+        <span class="meta-pill">⭐ 10 puntos</span>
+        <span class="meta-pill">⏱ ~10 minutos</span>
+        <span class="meta-pill">✅ Autocorrección inmediata</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTE 1 -->
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Selección múltiple — 2 pts c/u</div>
+  </div>
+
+  <!-- P1 -->
+  <div class="question">
+    <div class="q-badge">Pregunta 1</div>
+    <div class="q-text">¿Cuál es una ventaja principal del audio como recurso educativo digital?</div>
+    <div class="opt-list" data-q="q1" data-correct="b">
+      <label class="opt"><input type="radio" name="q1" value="a"> Requiere siempre una conexión de alta velocidad</label>
+      <label class="opt"><input type="radio" name="q1" value="b"> Favorece el aprendizaje multitarea y la accesibilidad</label>
+      <label class="opt"><input type="radio" name="q1" value="c"> Reemplaza completamente el texto escrito</label>
+      <label class="opt"><input type="radio" name="q1" value="d"> Solo es útil para personas con discapacidad visual</label>
+    </div>
+    <div class="exp-note" id="exp-q1"><strong>Respuesta correcta: B.</strong> El audio permite aprender en movimiento e incluye a personas con dificultades lectoras o visuales, ampliando la accesibilidad en entornos digitales.</div>
+  </div>
+
+  <!-- P2 -->
+  <div class="question">
+    <div class="q-badge">Pregunta 2</div>
+    <div class="q-text">¿Qué elemento multimedial combina audio con imágenes o texto sincronizado?</div>
+    <div class="opt-list" data-q="q2" data-correct="c">
+      <label class="opt"><input type="radio" name="q2" value="a"> Podcast</label>
+      <label class="opt"><input type="radio" name="q2" value="b"> Audiolibro</label>
+      <label class="opt"><input type="radio" name="q2" value="c"> Video educativo</label>
+      <label class="opt"><input type="radio" name="q2" value="d"> Archivo MP3</label>
+    </div>
+    <div class="exp-note" id="exp-q2"><strong>Respuesta correcta: C.</strong> El video educativo integra audio con imágenes, animaciones o texto de forma sincronizada, potenciando múltiples canales sensoriales a la vez.</div>
+  </div>
+
+  <!-- P3 -->
+  <div class="question">
+    <div class="q-badge">Pregunta 3</div>
+    <div class="q-text">Según el informe, ¿qué estilo de aprendizaje se beneficia más directamente del uso del audio?</div>
+    <div class="opt-list" data-q="q3" data-correct="a">
+      <label class="opt"><input type="radio" name="q3" value="a"> Estilo auditivo</label>
+      <label class="opt"><input type="radio" name="q3" value="b"> Estilo kinestésico</label>
+      <label class="opt"><input type="radio" name="q3" value="c"> Estilo lógico-matemático</label>
+      <label class="opt"><input type="radio" name="q3" value="d"> Estilo visual-espacial</label>
+    </div>
+    <div class="exp-note" id="exp-q3"><strong>Respuesta correcta: A.</strong> El estilo auditivo corresponde a quienes procesan mejor la información a través del sonido y la voz. El audio digital es su canal de aprendizaje natural.</div>
+  </div>
+
+  <!-- PARTE 2 -->
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">Verdadero o falso — 1 pt c/u</div>
+  </div>
+
+  <!-- P4 -->
+  <div class="question">
+    <div class="q-badge">Pregunta 4</div>
+    <div class="q-text">Los podcasts educativos no pueden usarse como recurso formal en un aula virtual.</div>
+    <div class="tf-row" data-q="q4" data-correct="F">
+      <button class="tf-btn" data-val="V" onclick="selTF(this,'q4')">Verdadero</button>
+      <button class="tf-btn" data-val="F" onclick="selTF(this,'q4')">Falso</button>
+    </div>
+    <div class="exp-note" id="exp-q4"><strong>Falso.</strong> Los podcasts se usan ampliamente como recurso formal: pueden asignarse como tarea, debatirse en foros y complementar materiales escritos en cualquier LMS.</div>
+  </div>
+
+  <!-- P5 -->
+  <div class="question">
+    <div class="q-badge">Pregunta 5</div>
+    <div class="q-text">La retroalimentación oral del docente mediante audio reduce la brecha comunicativa en entornos virtuales.</div>
+    <div class="tf-row" data-q="q5" data-correct="V">
+      <button class="tf-btn" data-val="V" onclick="selTF(this,'q5')">Verdadero</button>
+      <button class="tf-btn" data-val="F" onclick="selTF(this,'q5')">Falso</button>
+    </div>
+    <div class="exp-note" id="exp-q5"><strong>Verdadero.</strong> La voz transmite tono, emoción y matices que el texto escrito no puede replicar, fortaleciendo el vínculo pedagógico en la virtualidad.</div>
+  </div>
+
+  <!-- P6 -->
+  <div class="question">
+    <div class="q-badge">Pregunta 6</div>
+    <div class="q-text">El audio es una tecnología multimedial porque puede integrarse con otros elementos como imagen, texto y video.</div>
+    <div class="tf-row" data-q="q6" data-correct="V">
+      <button class="tf-btn" data-val="V" onclick="selTF(this,'q6')">Verdadero</button>
+      <button class="tf-btn" data-val="F" onclick="selTF(this,'q6')">Falso</button>
+    </div>
+    <div class="exp-note" id="exp-q6"><strong>Verdadero.</strong> La multimedia implica la integración de múltiples medios. El audio cobra mayor potencia al combinarse con imagen, texto y video.</div>
+  </div>
+
+  <!-- PARTE 3 -->
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">Relacionar conceptos — 1 pt c/u</div>
+  </div>
+
+  <div class="question">
+    <div class="q-badge">Preguntas 7 – 10</div>
+    <div class="q-text">Relaciona cada formato de audio con la descripción que le corresponde.</div>
+    <div class="match-grid">
+      <span class="match-tag">a. Podcast</span>
+      <select class="match-sel" id="ma" data-correct="2">
+        <option value="">— seleccionar —</option>
+        <option value="1">Narración completa de un libro en formato audio</option>
+        <option value="2">Programa episódico sobre temas educativos o culturales</option>
+        <option value="3">Comentarios del docente en voz sobre el trabajo del alumno</option>
+        <option value="4">Sonido breve que señala una acción dentro de una aplicación</option>
+      </select>
+      <span class="match-tag">b. Audiolibro</span>
+      <select class="match-sel" id="mb" data-correct="1">
+        <option value="">— seleccionar —</option>
+        <option value="1">Narración completa de un libro en formato audio</option>
+        <option value="2">Programa episódico sobre temas educativos o culturales</option>
+        <option value="3">Comentarios del docente en voz sobre el trabajo del alumno</option>
+        <option value="4">Sonido breve que señala una acción dentro de una aplicación</option>
+      </select>
+      <span class="match-tag">c. Efecto de sonido</span>
+      <select class="match-sel" id="mc" data-correct="4">
+        <option value="">— seleccionar —</option>
+        <option value="1">Narración completa de un libro en formato audio</option>
+        <option value="2">Programa episódico sobre temas educativos o culturales</option>
+        <option value="3">Comentarios del docente en voz sobre el trabajo del alumno</option>
+        <option value="4">Sonido breve que señala una acción dentro de una aplicación</option>
+      </select>
+      <span class="match-tag">d. Retroalimentación oral</span>
+      <select class="match-sel" id="md" data-correct="3">
+        <option value="">— seleccionar —</option>
+        <option value="1">Narración completa de un libro en formato audio</option>
+        <option value="2">Programa episódico sobre temas educativos o culturales</option>
+        <option value="3">Comentarios del docente en voz sobre el trabajo del alumno</option>
+        <option value="4">Sonido breve que señala una acción dentro de una aplicación</option>
+      </select>
+    </div>
+    <div class="exp-note" id="exp-match">
+      <strong>Relaciones correctas:</strong><br>
+      a. Podcast → Programa episódico educativo<br>
+      b. Audiolibro → Narración completa de un libro<br>
+      c. Efecto de sonido → Señal breve en aplicación<br>
+      d. Retroalimentación oral → Comentarios del docente
+    </div>
+  </div>
+
+  <!-- Botones y resultado -->
+  <div class="submit-card">
+    <button class="btn-entregar" id="btn-entregar" onclick="corregir()">✅ Entregar y corregir</button>
+    <button class="btn-reset" onclick="resetear()">↺ Reiniciar</button>
+    <div class="result-panel" id="result-panel">
+      <span class="score-big" id="score-txt"></span>
+      <div class="result-right">
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+        <div class="result-label" id="result-label"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">Actividad generada para CREA 2 · Schoology — autocorrección inmediata al entregar</div>
+</div>
+
+<script>
+var tfState = {};
+
+function selTF(btn, q) {
+  if (btn.disabled) return;
+  btn.parentElement.querySelectorAll('.tf-btn').forEach(function(b) { b.classList.remove('selected'); });
+  btn.classList.add('selected');
+  tfState[q] = btn.getAttribute('data-val');
+}
+
+function corregir() {
+  var total = 10, score = 0;
+
+  // Selección múltiple
+  document.querySelectorAll('.opt-list[data-correct]').forEach(function(g) {
+    var correct = g.getAttribute('data-correct');
+    var chosen = g.querySelector('input:checked');
+    g.querySelectorAll('.opt').forEach(function(o) {
+      o.classList.remove('correct', 'incorrect', 'missed');
+      o.querySelector('input').disabled = true;
+      var val = o.querySelector('input').value;
+      if (val === correct) {
+        if (chosen && chosen.value === correct) o.classList.add('correct');
+        else o.classList.add('missed');
+      } else if (chosen && chosen.value === val) {
+        o.classList.add('incorrect');
+      }
+    });
+    if (chosen && chosen.value === correct) score += 2;
+    var exp = document.getElementById('exp-' + g.getAttribute('data-q'));
+    if (exp) exp.classList.add('show');
+  });
+
+  // V/F
+  document.querySelectorAll('.tf-row[data-correct]').forEach(function(g) {
+    var correct = g.getAttribute('data-correct');
+    var q = g.getAttribute('data-q');
+    var chosen = tfState[q] || null;
+    g.querySelectorAll('.tf-btn').forEach(function(b) {
+      b.disabled = true;
+      b.classList.remove('selected', 'correct', 'incorrect', 'missed');
+      var val = b.getAttribute('data-val');
+      if (val === correct) {
+        if (chosen === correct) b.classList.add('correct');
+        else b.classList.add('missed');
+      } else if (chosen === val) {
+        b.classList.add('incorrect');
+      }
+    });
+    if (chosen === correct) score += 1;
+    var exp = document.getElementById('exp-' + q);
+    if (exp) exp.classList.add('show');
+  });
+
+  // Match
+  ['ma', 'mb', 'mc', 'md'].forEach(function(id) {
+    var s = document.getElementById(id);
+    s.disabled = true;
+    s.classList.remove('correct', 'incorrect');
+    if (s.value === s.getAttribute('data-correct')) { s.classList.add('correct'); score += 1; }
+    else s.classList.add('incorrect');
+  });
+  document.getElementById('exp-match').classList.add('show');
+
+  // Mostrar resultado
+  var pct = Math.round(score / total * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  var lbl = pct >= 90 ? '🏆 Excelente' : pct >= 70 ? '👍 Muy bien' : pct >= 50 ? '✔ Aprobado' : '📖 A repasar';
+  document.getElementById('score-txt').textContent = score + '/10';
+  document.getElementById('result-label').textContent = lbl + ' (' + pct + '%)';
+  document.getElementById('result-panel').classList.add('show');
+  document.getElementById('btn-entregar').disabled = true;
+}
+
+function resetear() {
+  document.querySelectorAll('input[type=radio]').forEach(function(i) { i.checked = false; i.disabled = false; });
+  document.querySelectorAll('.opt').forEach(function(o) { o.classList.remove('correct', 'incorrect', 'missed'); });
+  document.querySelectorAll('.tf-btn').forEach(function(b) { b.disabled = false; b.classList.remove('selected', 'correct', 'incorrect', 'missed'); });
+  ['ma', 'mb', 'mc', 'md'].forEach(function(id) { var s = document.getElementById(id); s.disabled = false; s.value = ''; s.classList.remove('correct', 'incorrect'); });
+  document.querySelectorAll('.exp-note').forEach(function(e) { e.classList.remove('show'); });
+  document.getElementById('result-panel').classList.remove('show');
+  document.getElementById('btn-entregar').disabled = false;
+  tfState = {};
+}
+</script>
+</body>
+</html>
